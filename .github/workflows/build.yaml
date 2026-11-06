@@ -27,4 +27,4 @@ jobs:
           version_arg: 'NODERED_VERSION'
           version_value: '5.0.9'
           other_build_args: |
-            NODERED_DASHBOARD_VERSION=1.33.0
+            NODERED_DASHBOARD_VERSION=1.35.0

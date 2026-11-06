@@ -20,6 +20,8 @@ Current Version: [![Latest](https://img.shields.io/github/release/node-red/node-
 ~/fig/node-red/
 ├── docker-compose.yml
 └── data/
+    ├── bin/
+    │   └── go-chromecast
     ├── flows_cred.json
     ├── flows.json
     ├── lib/
@@ -56,6 +58,18 @@ module.exports = {
             password: "$2a$08$zZWtXTja0fB1pzD4sHCMyOCMYz2Z6dNbM6tl8sJogENOMcxWV9DN.",
             permissions: "*"
         }],
+        tokens: function(token) {
+            return new Promise(function(resolve) {
+                if (token === "******") {
+                    resolve({
+                        username: "admin",
+                        permissions: ["*"]
+                    });
+                } else {
+                    resolve(null);
+                }
+            });
+        },
         default: {
             permissions: "read"
         }
@@ -76,7 +90,7 @@ $ docker-compose exec node-red node-red admin hash-pw
 >>> Password: ******
 ... $2a$08$zZWtXTja0fB1pzD4sHCMyOCMYz2Z6dNbM6tl8sJogENOMcxWV9DN.
 
-$ vi data/settings.js
+$ vim data/settings.js
 
 $ docker-compose exec node-red bash
 >>> cd /data
@@ -86,6 +100,8 @@ $ docker-compose exec node-red bash
 >>> exit
 
 $ docker-compose restart
+
+$ curl -sSfH "Authorization: Bearer ******" http://localhost:1880/diagnostics
 ```
 
 > [!TIP]

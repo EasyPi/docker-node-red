@@ -1,10 +1,21 @@
 services:
   node-red:
     image: easypi/node-red
-    ports:
-      - "1880:1880"
+    #ports:
+    #  - "1880:1880"
     volumes:
       - ./data:/data
       - /dev/input:/dev/input
+    environment:
+      - TZ=Asia/Shanghai
+      - NODE_OPTIONS=--dns-result-order=ipv4first
+      - PATH=/data/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    network_mode: host
     privileged: true
+    #healthcheck:
+    #  test: ["CMD", "curl", "-sSfH", "Authorization: Bearer ******", "http://localhost:1880/diagnostics"]
+    #  interval: 30s
+    #  timeout: 10s
+    #  retries: 3
+    #  start_period: 30s
     restart: unless-stopped
