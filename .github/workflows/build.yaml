@@ -25,6 +25,6 @@ jobs:
         with:
           image_name: 'easypi/node-red'
           version_arg: 'NODERED_VERSION'
-          version_value: '5.0.10'
+          version_value: '5.0.11'
           other_build_args: |
-            NODERED_DASHBOARD_VERSION=1.37.0
+            NODERED_DASHBOARD_VERSION=1.41.1
