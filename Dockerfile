@@ -27,7 +27,7 @@ RUN set -xe \
     && rm -vf /usr/lib/python3.*/EXTERNALLY-MANAGED \
     && python -m ensurepip \
     && pip3 install --no-cache-dir rpi.gpio \
-    && npm install -g --unsafe-perm \
+    && npm install -g \
         node-red@${NODERED_VERSION} \
         node-red-node-base64 \
         node-red-node-email \
