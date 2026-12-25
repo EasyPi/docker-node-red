@@ -2,7 +2,7 @@
 # Dockerfile for node-red
 #
 
-FROM alpine:3.24
+FROM alpine:3.25
 MAINTAINER EasyPi Software Foundation
 
 ARG NODERED_VERSION
@@ -35,6 +35,10 @@ RUN set -xe \
         node-red-node-pi-gpio \
         node-red-node-sentiment \
         @flowfuse/node-red-dashboard@${NODERED_DASHBOARD_VERSION} \
+        node-red-contrib-flowgate \
+        node-red-contrib-image-tools \
+        node-red-contrib-loop \
+        passport-github2 \
     && mkdir -p /usr/share/doc/python-rpi.gpio \
     && apk del \
         build-base \
